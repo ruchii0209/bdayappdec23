@@ -1,0 +1,96 @@
+<html>
+	<head>
+		<title> Bday Invite App </title>
+		<style>
+			* {
+				font-family: Cambria, Georgia, serif;
+				text-align: center;
+				box-sizing: border-box;
+			}
+
+			body {
+				background-color: purple;
+				margin: 0;
+				padding: 0;
+			}
+
+			.container {
+				background-color: linen;
+				width: 60%;
+				margin: 80px auto;
+				padding: 40px;
+				border-radius: 20px;
+			}
+
+			h1 {
+				font-size: 48px;
+				margin-bottom: 30px;
+			}
+
+			input[type="submit"] {
+				font-size: 22px;
+				padding: 10px 25px;
+				margin: 10px;
+				border-radius: 10px;
+				border: none;
+				cursor: pointer;
+			}
+
+			input[type="submit"]:hover {
+				background-color: lightsteelblue;
+			}
+
+			#msg {
+				margin-top: 30px;
+				font-size: 26px;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="container">
+			<h1>Birthday Invite App</h1>
+
+			<form onsubmit="operation()">
+				<input type="submit" value="Add" />
+				<input type="submit" value="Remove" />
+				<input type="submit" value="Show" />
+			</form>
+
+			<h2 id="msg"></h2>
+		</div>
+
+		<script>
+			let friends = ["sagar", "kamal"];
+
+			function operation() {
+				event.preventDefault();
+
+				let action = document.activeElement.value;
+				let msg = document.getElementById("msg");
+
+				if (action === "Add") {
+					let n = prompt("Enter Name to be Added");
+					if (n && n.trim() !== "") {
+						friends.push(n);
+					}
+				}
+
+				else if (action === "Remove") {
+					let n = prompt("Enter Name to be Removed");
+					if (n && n.trim() !== "") {
+						let pos = friends.indexOf(n);
+						if (pos !== -1)
+							friends.splice(pos, 1);
+						else
+							alert(n + " not found");
+					}
+				}
+
+				else if (action === "Show") {
+					msg.innerHTML = friends.join(", ");
+				}
+			}
+		</script>
+	</body>
+</html>
